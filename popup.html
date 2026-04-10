@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Query Lens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ══ MAIN VIEW ══ -->
+    <div id="viewMain">
+      <header class="header">
+        <div class="header-left">
+          <div class="logo">
+            <span class="logo-icon">⌕</span>
+            <span class="logo-text">Query<strong>Lens</strong></span>
+          </div>
+          <div class="param-count" id="paramCount">0 params</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btnCopyAll" title="Copy all as JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button class="icon-btn" id="btnCopyUrl" title="Copy full URL">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button class="icon-btn" id="btnOpenManage" title="Manage starred &amp; hidden keys">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="url-bar">
+        <span class="url-text" id="urlDisplay">Loading...</span>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Filter params…" autocomplete="off" />
+        </div>
+        <button class="action-btn danger" id="btnClearAll">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Clear all
+        </button>
+      </div>
+
+      <!-- Hidden keys notice -->
+      <div class="hidden-notice" id="hiddenNotice" style="display:none">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        <span id="hiddenNoticeText"></span>
+        <button class="notice-link" id="btnGoManage">Manage →</button>
+      </div>
+
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="empty-icon">∅</div>
+        <p>No query parameters found</p>
+        <span>This page's URL has no <code>?key=value</code> pairs</span>
+      </div>
+
+      <div class="no-match" id="noMatch" style="display:none">
+        <p>No params match "<span id="searchTerm"></span>"</p>
+      </div>
+
+      <div class="params-list" id="paramsList"></div>
+
+      <div class="add-row">
+        <input type="text" id="newKey" placeholder="key" class="add-input key-input" />
+        <span class="equals">=</span>
+        <input type="text" id="newValue" placeholder="value" class="add-input val-input" />
+        <button class="icon-btn add-btn" id="btnAdd" title="Add parameter">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="footer">
+        <button class="footer-btn" id="btnCopyQuery">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          Copy query string
+        </button>
+        <button class="footer-btn" id="btnOpenNew">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Open in new tab
+        </button>
+        <button class="footer-btn" id="btnNavigate">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          Navigate
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ MANAGE VIEW ══ -->
+    <div id="viewManage" style="display:none">
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn" id="btnBack" title="Back to params">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="logo" style="font-size:13px; gap:6px">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+            Preferences
+          </div>
+        </div>
+      </header>
+
+      <!-- Starred -->
+      <div class="manage-section">
+        <div class="manage-section-title">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="#f5c542" stroke="#f5c542" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Starred keys
+          <span class="manage-count" id="starredCount">0</span>
+        </div>
+        <p class="manage-hint">Starred keys are pinned to the top of the list on every page.</p>
+        <div class="manage-list" id="starredList"></div>
+      </div>
+
+      <div class="manage-divider"></div>
+
+      <!-- Hidden -->
+      <div class="manage-section">
+        <div class="manage-section-title">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          Hidden keys
+          <span class="manage-count" id="hiddenCount">0</span>
+        </div>
+        <p class="manage-hint">Hidden keys are suppressed from the list but still present in the URL.</p>
+        <div class="manage-list" id="hiddenList"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

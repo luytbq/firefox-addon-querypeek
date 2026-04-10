@@ -6,6 +6,12 @@ let hidden  = new Set(); // keys suppressed from list (persisted)
 
 // ── Boot ──────────────────────────────────────────────────
 async function init() {
+  // Load version
+  try {
+    const manifest = await fetch(browser.runtime.getURL('manifest.json')).then(r => r.json());
+    document.getElementById('versionBadge').textContent = `v${manifest.version}`;
+  } catch { /* version badge stays default */ }
+
   try {
     const stored = await browser.storage.local.get(['starred', 'hidden']);
     starred = new Set(stored.starred || []);
@@ -290,6 +296,15 @@ document.getElementById('btnCopyAll').addEventListener('click', () => {
 document.getElementById('btnCopyUrl').addEventListener('click', () => {
   copyText(buildUrl());
   showToast('URL copied ✓');
+});
+
+document.getElementById('btnCopyJson').addEventListener('click', () => {
+  const obj = {};
+  params.forEach(p => {
+    obj[p.key] = obj[p.key] !== undefined ? [].concat(obj[p.key], p.value) : p.value;
+  });
+  copyText(JSON.stringify(obj, null, 2));
+  showToast('Copied as JSON ✓');
 });
 
 document.getElementById('btnCopyQuery').addEventListener('click', () => {

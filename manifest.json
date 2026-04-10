@@ -1,7 +1,7 @@
-{{
+{
   "manifest_version": 2,
-  "name": "Query Lens",
-  "version": "1.0.0",
+  "name": "QueryPeek",
+  "version": "1.0.2",
   "description": "Inspect, copy, edit and filter URL query parameters with ease.",
   "icons": {
     "48": "icons/icon48.png",
@@ -9,26 +9,8 @@
   },
   "browser_action": {
     "default_popup": "popup.html",
-    "default_title": "Query Lens"
-  },
-  "permissions": [
-    "activeTab",
-    "clipboardWrite",
-    "tabs",
-    "storage"
-  ]
-}
-  "manifest_version": 2,
-  "name": "Query Lens",
-  "version": "1.0.0",
-  "description": "Inspect, copy, edit and filter URL query parameters with ease.",
-  "icons": {
-    "48": "icons/icon48.png",
-    "96": "icons/icon96.png"
-  },
-  "browser_action": {
-    "default_popup": "popup.html",
-    "default_title": "Query Lens"
+    "default_title": "QueryPeek",
+    "default_icon": "icons/icon48.png"
   },
   "permissions": [
     "activeTab",

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Query Lens** is a Firefox addon for inspecting, editing, filtering, and managing URL query parameters. Users can view all query params from the current page's URL, edit values in-place, star frequently-used keys, hide unwanted keys, and copy the modified URL or individual components.
+**QueryPeek** is a Firefox addon for inspecting, editing, filtering, and managing URL query parameters. Users can view all query params from the current page's URL, edit values in-place, star frequently-used keys, hide unwanted keys, and copy the modified URL or individual components.
 
 - **Manifest version:** 2 (deprecated but still standard for this addon)
 - **Permissions:** activeTab, clipboardWrite, tabs, storage
